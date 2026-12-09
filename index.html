@@ -2,171 +2,272 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>وحی‌آموز | دک‌های اشتراکی</title>
-    <!-- قرار دادن لوگو به عنوان آیکون تب مرورگر (Favicon) -->
     <link rel="icon" type="image/png" href="logo.png">
-    <!-- فونت فارسی Vazirmatn -->
+    <!-- فونت فارسی وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        /* حالت تاریک خودکار */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #3b82f6;
+                --primary-hover: #60a5fa;
+                --bg: #0f172a;
+                --surface: #1e293b;
+                --text-main: #f8fafc;
+                --text-muted: #94a3b8;
+                --border: #334155;
+                --shadow-sm: 0 1px 3px rgba(0,0,0,0.5);
+                --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.3);
+                --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3);
+            }
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Vazirmatn', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: #ffffff;
-            color: #333;
-            line-height: 1.6;
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        /* هدر سایت - شبیه به انکی‌وب */
+        /* هدر سایت */
         header {
-            background-color: #e5e5e5;
-            padding: 15px 30px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
         }
 
-        .logo-container {
+        .logo-box {
             display: flex;
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: #000;
+            color: var(--text-main);
         }
 
-        .logo-container img {
-            height: 40px; /* ارتفاع لوگو */
-            width: auto;
+        .logo-box img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
         }
 
-        .logo-container span {
-            font-size: 1.5rem;
-            font-weight: bold;
+        .logo-box h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(to left, var(--primary), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        /* بخش اصلی */
+        /* بدنه اصلی */
         main {
             flex: 1;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px;
             width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 16px 60px 16px;
         }
 
-        .page-title {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 30px;
-            color: #222;
+        /* بخش جستجو */
+        .search-container {
+            margin-bottom: 24px;
+            position: relative;
         }
 
-        /* بخش دسته‌بندی‌ها */
-        .category-section {
-            margin-bottom: 40px;
+        .search-container input {
+            width: 100%;
+            padding: 16px 48px 16px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
         }
 
-        .category-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #111;
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
         }
 
-        .category-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 1.1rem;
+        .search-container svg {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: var(--text-muted);
         }
 
-        .category-links a {
-            color: #1750d8;
-            text-decoration: none;
+        /* لیست دک‌ها */
+        .deck-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
         }
 
-        .category-links a:hover {
-            text-decoration: underline;
-        }
-
-        /* بخش کارت‌های دانلود کارت */
-        .deck-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .deck-item {
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+        .deck-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
             padding: 20px;
             display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            animation: fadeIn 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        .deck-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .deck-header {
+            display: flex;
             justify-content: space-between;
-            align-items: center;
-            transition: box-shadow 0.2s;
+            align-items: flex-start;
+            gap: 10px;
         }
 
-        .deck-item:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        .deck-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
         }
 
-        .deck-info h3 {
-            font-size: 1.2rem;
-            color: #222;
-            margin-bottom: 5px;
+        .deck-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
         }
 
-        .deck-info p {
-            font-size: 0.95rem;
-            color: #666;
+        .badge {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
         }
 
+        .badge.secondary {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .deck-description {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* دکمه دانلود */
         .download-btn {
-            background-color: #2563eb;
+            background: var(--primary);
             color: white;
-            padding: 10px 20px;
+            padding: 12px 20px;
+            border-radius: 12px;
             text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: background 0.2s;
-            white-space: nowrap;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+            border: none;
+            cursor: pointer;
         }
 
         .download-btn:hover {
-            background-color: #1d4ed8;
+            background: var(--primary-hover);
         }
 
-        /* فوتر سایت */
-        footer {
-            background-color: #e5e5e5;
-            padding: 20px;
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        .download-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* پیام خالی بودن (وقتی جستجو نتیجه ندارد) */
+        .empty-state {
             text-align: center;
-            color: #666;
-            font-size: 0.9rem;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            display: none;
         }
 
-        /* ریسپانسیو برای موبایل */
-        @media (max-width: 600px) {
-            .deck-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
+        .empty-state svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--border);
+            margin-bottom: 16px;
+        }
+
+        /* انیمیشن */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تنظیمات دسکتاپ */
+        @media (min-width: 600px) {
+            .deck-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .deck-content {
+                flex: 1;
             }
             .download-btn {
-                width: 100%;
-                text-align: center;
-            }
-            .page-title {
-                font-size: 2rem;
+                width: auto;
+                padding: 12px 24px;
             }
         }
     </style>
@@ -174,47 +275,94 @@
 <body>
 
     <header>
-        <a href="#" class="logo-container">
-            <!-- نمایش لوگوی شما -->
-            <img src="logo.png" alt="لوگوی وحی‌آموز">
-            <span>وحی‌آموز</span>
+        <a href="#" class="logo-box">
+            <img src="logo.png" alt="لوگو">
+            <h1>وحی‌آموز</h1>
         </a>
     </header>
 
     <main>
-        <h1 class="page-title">کارتهای اشتراکی</h1>
-
-        <!-- این بخش اختیاری است (شبیه انکی وب) - می‌توانید بعداً لینک‌ها را به آن اضافه کنید -->
-        <div class="category-section">
-            <h2 class="category-title">دسته‌بندی‌ها</h2>
-            <div class="category-links">
-                <span style="color: #666;">به‌زودی (مذهبی، احادیث، ادعیه...)</span>
-            </div>
+        <!-- نوار جستجو -->
+        <div class="search-container">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="searchInput" placeholder="جستجوی نام دک..." onkeyup="filterDecks()">
         </div>
 
-        <!-- لیست کارتهای شما -->
-        <h2 class="category-title">آخرین کارتها</h2>
-        <div class="deck-list">
+        <!-- لیست دک‌ها -->
+        <div class="deck-grid" id="deckList">
             
-            <!-- کارت اول: کتاب الکافی -->
-            <div class="deck-item">
-                <div class="deck-info">
-                    <h3>کتاب الکافی (نسخه مقدماتی)</h3>
-                    <p>۵۰۰۰ حدیث کوتاه از تمام ابواب | حجم: ۵.۵ مگابایت</p>
+            <!-- کارت ۱ -->
+            <div class="deck-card" style="animation-delay: 0.1s;">
+                <div class="deck-content">
+                    <div class="deck-header">
+                        <span class="deck-title">کتاب الکافی (نسخه مقدماتی)</span>
+                    </div>
+                    <div class="deck-meta">
+                        <span class="badge">۵۰۰۰ حدیث</span>
+                        <span class="badge secondary">۵.۵ مگابایت</span>
+                    </div>
+                    <p class="deck-description">شامل احادیث کوتاه (زیر ۱۲۰ کاراکتر) از تمام ابواب کتاب شریف کافی. مناسب برای مرور سریع و روزانه.</p>
                 </div>
                 <a href="https://github.com/mohammadkiani096-hub/vahyamooz/releases/download/v1.0/Al-Kafi-Muqaddamati.apkg" class="download-btn">
+                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
                     دانلود
                 </a>
             </div>
 
-            <!-- برای اضافه کردن کارت جدید، این بلوک را کپی کنید -->
+            <!-- کارت ۲ (نمونه برای تست جستجو) -->
+            <div class="deck-card" style="animation-delay: 0.2s;">
+                <div class="deck-content">
+                    <div class="deck-header">
+                        <span class="deck-title">دعای کمیل (نمونه)</span>
+                    </div>
+                    <div class="deck-meta">
+                        <span class="badge">۵۰ کارت</span>
+                        <span class="badge secondary">۱.۲ مگابایت</span>
+                    </div>
+                    <p class="deck-description">این یک دک نمونه برای تست است. متن کامل دعای کمیل به همراه ترجمه.</p>
+                </div>
+                <a href="#" class="download-btn">
+                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    دانلود
+                </a>
+            </div>
 
+        </div>
+
+        <!-- وقتی جستجو نتیجه‌ای ندارد -->
+        <div class="empty-state" id="emptyState">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            <h3>دکی پیدا نشد!</h3>
+            <p>عبارت دیگری را جستجو کنید.</p>
         </div>
     </main>
 
-    <footer>
-        ساخته شده برای اپلیکیشن وحی‌آموز
-    </footer>
+    <!-- اسکریپت جستجو -->
+    <script>
+        function filterDecks() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.getElementsByClassName('deck-card');
+            const emptyState = document.getElementById('emptyState');
+            let hasVisible = false;
 
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].querySelector('.deck-title').innerText.toLowerCase();
+                const desc = cards[i].querySelector('.deck-description').innerText.toLowerCase();
+                
+                if (title.includes(input) || desc.includes(input)) {
+                    cards[i].style.display = '';
+                    hasVisible = true;
+                } else {
+                    cards[i].style.display = 'none';
+                }
+            }
+
+            if (hasVisible) {
+                emptyState.style.display = 'none';
+            } else {
+                emptyState.style.display = 'block';
+            }
+        }
+    </script>
 </body>
 </html>
