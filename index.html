@@ -2,25 +2,89 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>دک‌های اشتراکی وحی‌آموز</title>
     <style>
-        body { font-family: Tahoma, sans-serif; text-align: center; padding: 50px; background-color: #f4f4f4; }
-        h1 { color: #333; }
-        .deck-list { max-width: 600px; margin: 0 auto; text-align: right; }
-        .deck-item { background: white; margin: 10px 0; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
-        .deck-name { font-weight: bold; }
-        .download-btn { background-color: #2ea44f; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; }
-        .download-btn:hover { background-color: #22863a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+            color: #2d3748;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #1a202c;
+        }
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        .deck-list {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .deck-item {
+            background: #ffffff;
+            margin: 15px 0;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .deck-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .deck-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: right;
+            flex: 1;
+        }
+        .download-btn {
+            background-color: #38a169;
+            color: white;
+            padding: 10px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+            margin-right: 15px;
+        }
+        .download-btn:hover {
+            background-color: #2f855a;
+        }
+        .empty-state {
+            background: #edf2f7;
+            border-radius: 12px;
+            padding: 40px;
+            color: #718096;
+            margin-top: 20px;
+        }
+        @media (max-width: 480px) {
+            .deck-item { flex-direction: column; gap: 12px; text-align: center; }
+            .download-btn { margin-right: 0; width: 100%; }
+        }
     </style>
 </head>
 <body>
     <h1>📚 دک‌های اشتراکی وحی‌آموز</h1>
-    <p>برای دانلود هر دک، روی دکمه سبز کلیک کنید.</p>
-    
+    <p class="subtitle">برای دانلود هر دک، روی دکمه سبز کلیک کنید.</p>
+
     <div class="deck-list">
-        <!-- این بخش نمونه است. بعداً لینک فایل واقعی را جایگزین می‌کنیم -->
+        <!-- 在这里添加你的真实卡片组 -->
         <div class="deck-item">
-            <span class="deck-name">دک نمونه (به‌زودی)</span>
+            <span class="deck-name">نام دک نمونه (به‌زودی)</span>
             <a href="#" class="download-btn">دانلود</a>
         </div>
     </div>
